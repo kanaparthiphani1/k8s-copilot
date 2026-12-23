@@ -1,0 +1,32 @@
+sources:
+  - name: kubernetes-docs
+    repo_url: https://github.com/kubernetes/website
+    ref: main
+    paths:
+      - content/en/docs/concepts
+      - content/en/docs/tasks
+      - content/en/docs/reference
+    content_root: content/en
+    site_url: https://kubernetes.io
+    license: CC-BY-4.0
+    doc_type: docs
+
+  - name: helm-docs
+    repo_url: https://github.com/helm/helm-www
+    ref: main
+    paths:
+      - content/en/docs
+    content_root: content/en
+    site_url: https://helm.sh
+    license: Apache-2.0
+    doc_type: docs
+
+  - name: prometheus-docs
+    repo_url: https://github.com/prometheus/docs
+    ref: main
+    paths:
+      - docs
+    content_root: ""
+    site_url: https://prometheus.io
+    license: Apache-2.0
+    doc_type: docs
