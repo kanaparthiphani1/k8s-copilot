@@ -1,6 +1,6 @@
 COMPOSE = docker compose --env-file .env -f infra/compose/docker-compose.yml
 
-.PHONY: up down ingest test lint typecheck check
+.PHONY: up down ingest test lint typecheck check fetch
 
 up:
 	$(COMPOSE) up -d --wait
@@ -21,3 +21,6 @@ typecheck:
 	uv run pyright
 
 check: lint typecheck test
+
+fetch:
+	uv run python -m k8s_copilot.ingestion.fetch

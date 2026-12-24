@@ -5,7 +5,6 @@ sources:
     paths:
       - content/en/docs/concepts
       - content/en/docs/tasks
-      - content/en/docs/reference
     content_root: content/en
     site_url: https://kubernetes.io
     license: CC-BY-4.0
@@ -15,11 +14,13 @@ sources:
     repo_url: https://github.com/helm/helm-www
     ref: main
     paths:
-      - content/en/docs
-    content_root: content/en
+      - docs
+    content_root: ""
     site_url: https://helm.sh
     license: Apache-2.0
     doc_type: docs
+    exclude:
+      - docs/changelog.md
 
   - name: prometheus-docs
     repo_url: https://github.com/prometheus/docs

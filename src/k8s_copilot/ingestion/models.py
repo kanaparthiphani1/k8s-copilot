@@ -15,6 +15,7 @@ class SourceConfig(BaseModel):
     site_url: str
     license: str
     doc_type: str
+    exclude: list[str] = Field(default_factory=list[str])
 
     @field_validator("paths")
     @classmethod
@@ -51,3 +52,21 @@ class Chunk(BaseModel):
     content_hash: str
     chunk_index: int
     ingested_at: datetime
+
+
+class ManifestEntry(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    name: str
+    repo_url: str
+    ref: str
+    commit_sha: str
+    license: str
+    paths: list[str]
+    file_count: int
+    fetched_at: datetime
+
+
+class Manifest(BaseModel):
+    generated_at: datetime
+    sources: list[ManifestEntry]

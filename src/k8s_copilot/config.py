@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     qdrant_collection_alias: str = "k8s_docs"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     raw_data_dir: Path = Path("data/raw")
+    sources_file: Path = Path("config/sources.yaml")
+    runs_dir: Path = Path("data/runs")
     log_level: str = "INFO"
 
 
